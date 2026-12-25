@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // SAHIP_UID: sitede "Onur girişi"ne basınca ekranda yazan kimlik. Yalnızca o hesap isimleri okur.
+    function sahip() { return request.auth != null && request.auth.uid == 'SAHIP_UID'; }
+    // Sezon (UTC): 1 Aralık - 15 Ocak. Yazma sadece o yılın ağacına açık, geçmiş ağaçlar kilitli.
+    // Değiştirme ve silme sadece Firebase konsolundan.
+    function yil() { return request.time.month() == 12 ? request.time.year() : request.time.year() - 1; }
+    function acik() { return request.time.month() == 12 || (request.time.month() == 1 && request.time.day() <= 15); }
+    function yer(y, dal) { return acik() && y == string(yil()) && dal.matches('^(0|[1-9][0-9]{0,2})$') && int(dal) < 340; }
+    function veri() { return request.resource.data; }
+
+    // Süs: herkes görür
+    match /agaclar/{y}/susler/{dal} {
+      allow read: if true;
+      allow create: if yer(y, dal)
+        && veri().keys().hasOnly(['o','c','t']) && veri().keys().hasAll(['o','c','t'])
+        && veri().o is string && veri().o.size() <= 16
+        && veri().c is int && veri().c >= 0 && veri().c < 8
+        && veri().t == request.time
+        && existsAfter(/databases/$(db)/documents/agaclar/$(y)/notlar/$(dal));
+      allow update, delete: if false;
+    }
+    // İsim ve not: yalnızca sahibi okur
+    match /agaclar/{y}/notlar/{dal} {
+      allow read: if sahip();
+      allow create: if yer(y, dal)
+        && veri().keys().hasOnly(['n','m','t']) && veri().keys().hasAll(['n','m','t'])
+        && veri().n is string && veri().n.size() > 0 && veri().n.size() <= 24
+        && veri().m is string && veri().m.size() <= 140
+        && veri().t == request.time
+        && existsAfter(/databases/$(db)/documents/agaclar/$(y)/susler/$(dal));
+      allow update, delete: if false;
+    }
+  }
+}

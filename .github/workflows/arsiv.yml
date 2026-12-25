@@ -1,0 +1,21 @@
+name: Ağacı arşivle
+on:
+  schedule:
+    - cron: "17 5 * 1,12 *"   # sezonda her gün
+    - cron: "17 5 1 2-11 *"   # diğer aylarda ayda bir (GitHub zamanlayıcıyı 60 gün sonra kapatmasın diye)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  arsiv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node arsivle.mjs
+      - run: |
+          git config user.name "agac-arsiv"
+          git config user.email "agac-arsiv@users.noreply.github.com"
+          git add arsiv
+          git diff --cached --quiet || (git commit -m "Ağaç arşivi $(date +%F)" && git push)

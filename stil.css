@@ -1,0 +1,46 @@
+@font-face{font-family:"Red Hat Mono Variable";src:url(fonts/mono-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Red Hat Mono Variable";src:url(fonts/mono-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Red Hat Text Variable";src:url(fonts/text-latin-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Red Hat Text Variable";src:url(fonts/text-latin.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{--gece:#050a24;--panel:#0d1640;--cizgi:#2b3a7c;--yazi:#eef2ff;--soluk:#a9b6e0;--altin:#ffd778;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--gece);color:var(--yazi);font:400 16px/1.45 "Red Hat Text Variable",system-ui,sans-serif;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+#sahne{position:fixed;inset:0;width:100%;height:100dvh;touch-action:none;display:block}
+header{position:fixed;inset:0 0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 0 20px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 1px 8px #000a}
+header nav{display:flex;gap:4px;pointer-events:auto}header button{min-width:44px;height:44px;font-weight:600}
+#ses{font-size:22px}#ses.kapali{opacity:.5}
+#yer{font-weight:600}#sayac{color:var(--soluk);font-size:14px;font-variant-numeric:tabular-nums}
+#kapi{position:fixed;inset:auto 0 0;padding:0 28px calc(12dvh + env(safe-area-inset-bottom));text-align:center;display:grid;justify-items:center;gap:18px}
+h1{font:700 clamp(30px,8.6vw,54px)/1.08 "Red Hat Mono Variable",monospace;letter-spacing:-.045em;text-wrap:balance;color:var(--altin);text-shadow:0 0 28px #ffb74766;max-width:15ch}
+#kapises{color:var(--soluk);font-size:14px;margin-top:-6px}
+.buyuk{background:var(--altin);color:#1c1503;font-weight:700;font-size:17px;padding:14px 30px;border-radius:6px;min-height:52px}.buyuk:hover{background:#ffe5a3}.buyuk:disabled{opacity:.6;cursor:default}
+#atla{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;padding:0 16px;color:var(--soluk);text-decoration:underline;text-underline-offset:4px}
+#alt{position:fixed;inset:auto 0 0;padding:0 20px calc(18px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;pointer-events:none;text-align:center}
+#alt button{pointer-events:auto}#yazi{font:700 clamp(19px,5.9vw,38px)/1.2 "Red Hat Mono Variable",monospace;color:#ffe2a0;text-shadow:0 0 14px #ffb347,0 0 34px #ff9a2e88;white-space:pre;min-height:1.2em}
+#bilgi{font-size:14px;color:var(--soluk);max-width:42ch;text-wrap:balance}#bilgi:empty{display:none}
+.ikili{display:flex;gap:6px}.ikili button{min-height:44px;padding:0 12px;font-weight:600;text-shadow:0 1px 6px #000}#rozet{margin-left:7px;background:#ff4d5e;color:#fff;border-radius:9px;padding:1px 7px;font-size:13px}
+body[data-durum=kapi] :is(#alt,#atla,header>div,#ses),body[data-durum=acilis] :is(#kapi,#ana,.ikili,#bilgi),body[data-durum=ana] :is(#kapi,#atla),body[data-sayfa] :is(#alt,#sayac,#yer){visibility:hidden}
+body[data-durum=acilis] #alt{bottom:0}
+#sayfa{position:fixed;inset:auto 0 0;max-height:56dvh;overflow:auto;overscroll-behavior:contain;background:#0d1640f7;border-top:1px solid var(--cizgi);padding:0 20px calc(20px + env(safe-area-inset-bottom));animation:gir .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes gir{from{transform:translateY(40%);opacity:0}}
+.ust{position:sticky;top:0;background:#0d1640f7;display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;z-index:1}h2{font-size:21px;font-weight:700;overflow-wrap:anywhere}h3{font-size:17px;margin:20px 0 8px}
+.kapat{width:44px;height:44px;font-size:28px;line-height:1;margin-right:-12px;color:var(--soluk)}
+.ipucu,.kucuk{color:var(--soluk);font-size:14px}
+pre{font:700 13px/1.02 "Red Hat Mono Variable",monospace;display:inline-block;text-align:left}pre i{font-style:normal}
+.izgara{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:92px;gap:6px;overflow-x:auto;margin:10px -20px 0;padding:3px 20px 8px;scrollbar-width:thin;scrollbar-color:var(--cizgi) transparent}
+.izgara button{height:92px;display:grid;grid-template-rows:1fr auto;place-items:center;gap:2px;padding:8px 2px 6px;border:1px solid transparent;border-radius:6px;background:#080f30}.izgara span{font-size:12px;line-height:1.1;color:var(--soluk)}
+.izgara [aria-checked=true]{border-color:var(--altin)}.izgara [aria-checked=true] span{color:var(--yazi)}
+.renkler{display:flex;justify-content:space-between;max-width:400px;margin:6px 0 12px}.renkler button{width:40px;height:44px;display:grid;place-items:center}.renkler button::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--r)}.renkler [aria-checked=true]::before{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--altin)}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;font-size:15px}input,textarea{background:#080f30;border:1px solid #6474b8;border-radius:6px;padding:11px 12px;font-size:16px;font-weight:400;width:100%;resize:none}::placeholder{color:#8a98cc}
+.hata{color:#ff9aa4;font-size:15px}.hata:empty{display:none}
+.kart{display:flex;gap:20px;align-items:center;padding:8px 0 14px}.kart pre{font-size:22px;flex:none}.not{font-size:18px;overflow-wrap:anywhere;margin-bottom:4px}#sayfa>.buyuk{margin-top:14px;width:100%}
+.liste{list-style:none;padding:0}.liste button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:8px 0;border-bottom:1px solid #1d2a63}.liste pre{font-size:10px;width:46px;flex:none}.liste b{font-weight:600}.liste small{display:block;color:var(--soluk);font-size:14px;overflow-wrap:anywhere}.liste em{font-style:normal;font-size:12px;font-weight:700;background:#ff4d5e;color:#fff;border-radius:8px;padding:1px 7px;margin-left:8px}
+.yillar{display:grid;gap:6px}.yillar button{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;background:#080f30;border-radius:6px;font-weight:600;border:1px solid transparent}.yillar [aria-current=true]{border-color:var(--altin)}.yillar small{color:var(--soluk);font-weight:400}
+.bosluk{margin-top:10px}.sahip{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}.sahip button{min-height:44px;color:var(--soluk);text-decoration:underline;text-underline-offset:4px}
+#bildirim{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--yazi);color:var(--gece);font-weight:600;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}#bildirim.ac{opacity:1}
+#destek{display:none}.desteksiz #destek{display:grid;place-content:center;position:fixed;inset:0;padding:30px;text-align:center;background:var(--gece)}
+@media(min-width:820px){#sayfa{inset:0 0 0 auto;width:400px;max-height:none;border-top:0;border-left:1px solid var(--cizgi)}.izgara{grid-auto-flow:row;grid-template:none;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px}@keyframes gir{from{transform:translateX(30%);opacity:0}}}
+@media(max-height:560px){#yazi{font-size:18px}h1{font-size:28px}#kapi{padding-bottom:20px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#sayfa{animation:none}}
